@@ -1,62 +1,53 @@
-# MP244 findings --- fill in every value, keep every key.
-# The marking tool reads this file. Write null only where the comment says so.
-# Use the exact column names and group values from your data files.
-
-group_id: "G009"          # your group id, e.g. "G042"
-problem_id: "MP244"
-
+group_id: G009
+problem_id: MP244
 data_issues:
-  # For each of the 7 kinds: present: true or false.
-  # If present is false, leave the other values as null.
   leaking_column:
     present: true
-    column: "loaves_in_closing_register"           # the column that must not be used as a feature
+    column: loaves_in_closing_register
   unit_mixup:
     present: false
-    column: null           # the column recorded in a different unit
-    group_value: null      # the value of outlet whose rows are affected
-    factor: null           # wrong value = right value x factor
+    column: null
+    group_value: null
+    factor: null
   sentinel_value:
     present: false
     column: null
-    value: null            # the special number typed instead of a blank
-    count: null            # how many rows have it
+    value: null
+    count: null
   duplicate_rows:
     present: true
-    count: 55            # number of EXTRA copies (rows you would delete)
+    count: 55
   stuck_sensor:
     present: true
-    column: "footfall_index"
-    start_date: "2026-04-01"       # first date with the stuck value, YYYY-MM-DD
-    end_date: "2026-04-23"         # last date with the stuck value, YYYY-MM-DD
+    column: footfall_index
+    start_date: '2026-04-01'
+    end_date: '2026-04-23'
   target_typos:
     present: false
-    count: null            # rows whose target was typed 10 times too big
+    count: null
   spelling_variants:
     present: true
-    column: "day_type"
-    true_levels: 3      # how many real categories there are after cleaning
-
+    column: day_type
+    true_levels: 3
 tracking:
-  experiment_name: null
-  best_run_id: null        # the MLflow run id of your v1 model
-  registered_model_name: null
-  champion_version: null
-
+  experiment_name: mp244-bakery-bread-sales
+  best_run_id: fd15883146b84bd4a496710b3575e204
+  registered_model_name: mp244-bread-sales-model
+  champion_version: 2
 monitoring:
-  psi:                     # cleaned train.csv vs later.csv, 10 bins
-    price_rs: null
-    temp_c: null
-    footfall_index: null
-    competitor_shops: null
-    shelf_hours: null
-    orders_previous_day: null
-  most_drifted_feature: null
-  mae_by_group:            # v1 on later.csv, per value of outlet
-    'Station Road': null
-    'Mall Road': null
-    'College Gate': null
-  worst_served_group: null
-  mae_v1_on_check: null    # v1 on the last 30% of later.csv (by date)
-  mae_v2_on_check: null    # v2 on the same rows
-  decision: null           # promote or keep
+  psi:
+    price_rs: 0.02494
+    temp_c: 0.087429
+    footfall_index: 0.066939
+    competitor_shops: 0.029629
+    shelf_hours: 5.814729
+    orders_previous_day: 0.077929
+  most_drifted_feature: shelf_hours
+  mae_by_group:
+    College Gate: 78.4399
+    Mall Road: 55.379
+    Station Road: 184.9961
+  worst_served_group: Station Road
+  mae_v1_on_check: 118.7826
+  mae_v2_on_check: 41.3228
+  decision: promote
